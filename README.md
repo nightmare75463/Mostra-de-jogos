@@ -1,2 +1,2 @@
-# Mostra-de-jogos
-mostra de jogos feitos por alunos no curso tecnico de informática
+# Mostra de Jogos — EEEP Francisca Castro de Mesquita
+Curso Técnico de Informática. Projetos desenvolvidos pelos estudantes.

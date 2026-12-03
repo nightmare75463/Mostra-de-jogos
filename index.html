@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostra de Jogos | Curso Técnico de Informática</title>
+  <style>
+    :root {
+      --bg: #071326;
+      --panel: #102442;
+      --panel-2: #142d50;
+      --cyan: #55d8f2;
+      --blue: #397de0;
+      --purple: #9877ff;
+      --text: #f4f8ff;
+      --muted: #b6c6dc;
+      --line: rgba(105, 190, 239, .35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(57,125,224,.22), transparent 28rem),
+        radial-gradient(circle at 90% 28%, rgba(152,119,255,.16), transparent 25rem),
+        linear-gradient(145deg, #050d1b, var(--bg) 55%, #0a1930);
+    }
+    .page { width: min(1180px, calc(100% - 36px)); margin: auto; padding: 28px 0 24px; }
+    header { position: relative; text-align: center; padding: 22px 110px 28px; }
+    .school-logo, .course-logo {
+      position: absolute; top: 18px; width: 76px; height: 76px;
+      border: 1px dashed rgba(153,207,242,.65); border-radius: 15px;
+      display: grid; place-items: center; overflow: hidden;
+      color: #a9c7e4; background: rgba(12,31,56,.72);
+      font-size: 10px; text-align: center; padding: 7px;
+    }
+    .school-logo { left: 4px; }
+    .course-logo { right: 4px; }
+    .school-logo img, .course-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 9px 0 7px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: .045em; }
+    .subtitle { margin: 0; color: #c8d8ed; font-size: .95rem; letter-spacing: .16em; font-weight: 700; }
+    .course-name { margin: 17px 0 0; color: #9db6d3; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+    .intro {
+      margin: 5px 0 24px; text-align: center; color: var(--muted);
+      font-size: 1rem;
+    }
+    .intro strong { color: white; }
+    .games {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .game-card {
+      --accent: var(--cyan);
+      display: flex; flex-direction: column; min-height: 310px;
+      padding: 15px; color: inherit; text-decoration: none;
+      background: linear-gradient(155deg, rgba(22,49,83,.96), rgba(10,27,51,.98));
+      border: 1px solid var(--line); border-radius: 17px;
+      position: relative; overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .game-card::before {
+      content: ""; position: absolute; inset: 0 auto auto 0; height: 3px; width: 100%;
+      background: linear-gradient(90deg, var(--accent), transparent 85%);
+    }
+    .game-card:hover, .game-card:focus-visible {
+      transform: translateY(-5px); border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0,0,0,.28);
+      outline: none;
+    }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .number { color: var(--accent); font-size: .72rem; font-weight: 900; letter-spacing: .16em; }
+    .genre { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent);
+      border-radius: 99px; padding: 5px 10px; font-size: .7rem; font-weight: 700; }
+    .cover {
+      height: 135px; margin: 13px 0 13px; border-radius: 11px; overflow: hidden;
+      display: grid; place-items: center; position: relative;
+      border: 1px solid rgba(169,210,242,.18);
+      background:
+        linear-gradient(135deg, rgba(56,126,221,.30), rgba(144,103,255,.20)),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 12px),
+        #0a1930;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-placeholder { color: rgba(220,239,255,.72); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+    .game-card h2 { margin: 0 0 7px; font-size: 1.25rem; }
+    .description { color: #c0cfe1; font-size: .87rem; line-height: 1.45; margin: 0 0 14px; flex: 1; }
+    .details { display: flex; justify-content: space-between; gap: 10px; padding-top: 11px;
+      border-top: 1px solid rgba(169,210,242,.16); color: #d7e5f5; font-size: .76rem; }
+    .details b { color: white; }
+    .open-game { margin-top: 12px; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
+    footer { margin-top: 24px; text-align: center; padding: 18px 10px 5px; }
+    .call { color: white; font-weight: 900; letter-spacing: .14em; font-size: 1rem; }
+    .footer-note { color: #9fb5cf; margin-top: 7px; font-size: .83rem; }
+    .footer-school { color: #6f8eaf; font-size: .72rem; margin-top: 13px; letter-spacing: .08em; }
+    @media (max-width: 850px) { .games { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 430px); padding-top: 12px; }
+      header { padding: 105px 4px 22px; }
+      .school-logo, .course-logo { top: 8px; width: 66px; height: 66px; }
+      .school-logo { left: calc(50% - 74px); }
+      .course-logo { right: calc(50% - 74px); }
+      .subtitle { font-size: .72rem; letter-spacing: .1em; }
+      .games { grid-template-columns: 1fr; gap: 13px; }
+      .game-card { min-height: 295px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <!-- Troque os textos abaixo pelas imagens dos logotipos. Exemplo: <img src="logo-escola.png" alt="Logo da escola"> -->
+      <div class="school-logo">
+    <img src="img/logo-escola.png" alt="Logo da escola"></div>
+      <div class="course-logo"><img src="img/logo-curso.png" alt="Logo do curso de Informática"></div>
+      <div class="eyebrow">Criatividade • Tecnologia • Diversão</div>
+      <h1>MOSTRA DE JOGOS</h1>
+      <p class="subtitle">CONHEÇA OS PROJETOS DESENVOLVIDOS</p>
+      <p class="course-name">Curso Técnico de Informática</p>
+    </header>
+
+    <p class="intro">Explore os projetos e <strong>clique em um jogo para jogar.</strong></p>
+
+    <section class="games" aria-label="Jogos apresentados">
+      <!-- Para cada jogo: substitua href="#" pelo link do jogo; troque a imagem e os textos. -->
+      <a class="game-card" href="jogos/eclipse-carmesim.html" target="_blank" rel="noopener" style="--accent:#55d8f2">
+        <div class="game-top"><span class="number">JOGO 01</span><span class="genre">FPS</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/eclipse-carmesim.png" alt="logo Eclipse carmesim"></span></div>
+        <h2>Eclipse carmesim</h2>
+        <p class="description">Um FPS de sobrevivência em uma cidade infestada por zumbis, onde você busca recursos e luta para escapar.</p>
+        <div class="details"><span><b>Criador:</b> Yehudi Nobre</span><span><b>Gênero:</b> FPS</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+
+      <a class="game-card" href="jogos/lenda-cristal.html" target="_blank" rel="noopener" style="--accent:#a88aff">
+        <div class="game-top"><span class="number">JOGO 02</span><span class="genre">RPG</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/lenda-cristal.png" alt="A Lenda do Cristal Perdido"></span></div>
+        <h2>A lenda do cristal perdido</h2>
+        <p class="description">Explore um mundo de fantasia, enfrente inimigos e descubra os segredos do Cristal Perdido!</p>
+        <div class="details"><span><b>Criador:</b> Renan Xavier</span><span><b>Gênero:</b> RPG</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+
+      <a class="game-card" href="jogos/fallen-crown.html" target="_blank" rel="noopener" style="--accent:#75e0a8">
+        <div class="game-top"><span class="number">JOGO 03</span><span class="genre">Dungeon</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/fallen-crown.png" alt="Fallen Crown"></span></div>
+        <h2>Fallen Crown</h2>
+        <p class="description">Um jogo de aventura em pixel art com exploração, classes, speedrun e chefes que testam seus reflexos.</p>
+        <div class="details"><span><b>Criador:</b> José Henrique</span><span><b>Gênero:</b> Dungeon</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+
+      <a class="game-card" href="jogos/firered.html" target="_blank" rel="noopener" style="--accent:#ffc66d">
+        <div class="game-top"><span class="number">JOGO 04</span><span class="genre">Ação</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/firered.png" alt="Pokémon FireRed Remake"></span></div>
+        <h2>Firered Remake</h2>
+        <p class="description">Um remake de FireRed com novos gráficos, combate em tempo real e Pokémon interativos.</p>
+        <div class="details"><span><b>Criador:</b> Cauã Mesquita</span><span><b>Gênero:</b> Ação</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+
+      <a class="game-card" href="jogos/ultima-estacao.html" target="_blank" rel="noopener" style="--accent:#ff8298">
+        <div class="game-top"><span class="number">JOGO 05</span><span class="genre">Mistério</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/ultima-estacao.png" alt="Última Estação"></span></div>
+        <h2>Última Estação</h2>
+        <p class="description">Uma estação abandonada onde a protagonista procura pistas sobre o paradeiro de seu pai</p>
+        <div class="details"><span><b>Criador:</b> Cauã Mesquita</span><span><b>Gênero:</b> Mistério</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+
+      <a class="game-card" href="jogos/sertao-encantado.html" target="_blank" rel="noopener" style="--accent:#65b7ff">
+        <div class="game-top"><span class="number">JOGO 06</span><span class="genre">Estratégia</span></div>
+        <div class="cover"><span class="cover-placeholder"><img src="img/sertao-encantado.png" alt="Sertão Encantado"></span></div>
+        <h2>Sertão Encantado</h2>
+        <p class="description">Um jogo de aventura e estratégia em que um cangaceiro enfrenta criaturas do folclore para recuperar a água do sertão.</p>
+        <div class="details"><span><b>Criador:</b> Isaac Ferreira</span><span><b>Gênero:</b> Estratégia</span></div>
+        <div class="open-game">CLIQUE PARA JOGAR ↗</div>
+      </a>
+    </section>
+
+    <footer>
+      <div class="call">EXPERIMENTE • CONHEÇA • JOGUE</div>
+      <div class="footer-note">Uma experiência feita por estudantes</div>
+      <div class="footer-school">EEEP FRANCISCA CASTRO DE MESQUITA</div>
+    </footer>
+  </main>
+</body>
+</html>
